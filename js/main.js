@@ -81,8 +81,8 @@ document.querySelectorAll('.video-play').forEach(function (button) {
       '</filter></svg>';
   }
   var extra =
-    makeFilter('pencil-thin-small', 0.5, 2, 0.035, 'x="-5%" y="-10%" width="110%" height="120%"') +
-    makeFilter('pencil-thin-big', 1.2, 2.2, 0.035, 'x="-5%" y="-10%" width="110%" height="120%"');
+    makeFilter('pencil-thin-small', 0.25, 2, 0.035, 'x="-5%" y="-10%" width="110%" height="120%"') +
+    makeFilter('pencil-thin-big', 0.8, 2.2, 0.035, 'x="-5%" y="-10%" width="110%" height="120%"');
   var svg =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
     '<filter id="pencil" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">' +

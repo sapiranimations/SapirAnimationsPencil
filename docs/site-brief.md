@@ -96,3 +96,76 @@ File names: lowercase with hyphens, e.g. `robot-rig-thumb.webp`.
 - Project order on the home page.
 - Whether to add a services list or CV later.
 - Custom domain (e.g. sapiranimations.com) later, vs. staying on `sapiranimations.github.io`.
+
+## 7. Tests: is the site functional and readable everywhere?
+<!-- Plain HTML/CSS/JS with no build tools means no automated test framework.
+     These are repeatable manual tests: run them before every push. Mark each PASS / FAIL. -->
+
+**How to run the site locally:** in Terminal, from the project folder, run `python3 -m http.server 8000`, then open `http://localhost:8000`. Press Ctrl+C to stop it.
+
+**Test matrix (check each row at least once):**
+
+| Device / width | How to test |
+|---|---|
+| Phone, 375px wide | Browser dev tools → device toolbar → iPhone SE / iPhone 14; also try a real phone |
+| Tablet, 768px wide | Dev tools → iPad Mini |
+| Laptop / desktop, 1280px+ | Normal browser window |
+
+| Browser | Notes |
+|---|---|
+| Chrome (latest) | Main reference |
+| Safari (Mac and iPhone) | Check video, fonts and the pencil filter effect |
+| Firefox (latest) | Check layout and the pencil filter effect |
+| Edge (latest) | Same engine as Chrome, quick check |
+
+### 7.1 Functional tests
+| ID | Test | Expected result |
+|---|---|---|
+| F1 | Open every page (`index.html`, `about.html`, each file in `projects/`) | Loads with no 404s; browser console shows no red errors |
+| F2 | Click every nav link (Work, About, Contact) and the logo/name | Work jumps to the project cards; About opens `about.html`; Contact opens an email draft; the name goes home |
+| F3 | On each project page click "Back to all work" / "Next project" | Goes to the right page (relative links work from inside `projects/`) |
+| F4 | Click every project card (image, title and "View project") | Opens the matching project page |
+| F5 | Click play on a click-to-load video | The Vimeo player loads and plays; nothing loads before the click |
+| F6 | Load the home page with the hero reel | Reel starts muted by itself, never with sound; the "Unmute" button works |
+| F7 | Let a video finish | Thumbnail and play button come back |
+| F8 | Reload the page with the network set to "Slow 3G" in dev tools | Text appears first; images fill in; the page stays usable |
+| F9 | Search every page for leftover placeholders: `grep -rn "\[[A-Z ]*\]" --include="*.html" .` | No `[EMAIL]`, `[LINKEDIN]`, `[PROJECT TITLE]` etc. left on a live page |
+| F10 | Check file sizes: `find . -type f -size +10M` | Prints nothing (no file over 10 MB; thumbnails ideally under 200 KB) |
+
+### 7.2 Responsive layout tests
+| ID | Test | Expected result |
+|---|---|---|
+| R1 | At 375px, scroll the whole page | No sideways scrolling; nothing cut off |
+| R2 | At 375px, look at the hero | Name and title on top, reel below, button reachable |
+| R3 | At 800px and wider, look at the hero | Reel on the right, its left edge fades behind the name and title |
+| R4 | At 800px and wider, look at the project cards | Image and text sit side by side and alternate left/right |
+| R5 | At 375px, open a project page | Videos fit the screen width; the Details list is readable |
+| R6 | Rotate a phone (or resize 375 → 667px) | Layout adapts without overlap |
+| R7 | Zoom the browser to 200% | Text is still readable; nothing overlaps |
+
+### 7.3 Readability and accessibility tests
+| ID | Test | Expected result |
+|---|---|---|
+| A1 | Check text colour against the background with a contrast checker (e.g. WebAIM) | Body text at least 4.5:1; large handwriting at least 3:1 |
+| A2 | Read the home page at phone size | Smallest text (paragraphs, footer) is still comfortably readable; handwriting stays legible |
+| A3 | Text over video (name and title on the reel fade) | Still readable on the brightest frame of the video |
+| A4 | Use only the keyboard (Tab, Shift+Tab, Enter) | Every link and button can be reached; the focus outline is always visible; "Skip to content" appears first |
+| A5 | Turn on "Reduce motion" in the operating system | Hero reel does not autoplay; looping clips pause; no decorative animation |
+| A6 | Turn on a screen reader (VoiceOver: Cmd+F5) and tab through a page | Images have meaningful alt text; headings are in order; the video buttons say what they play |
+| A7 | Block Google Fonts (dev tools → Network → block `fonts.googleapis.com`) | Page falls back to system fonts and stays readable |
+
+### 7.4 Pencil-effect tests (sketchbook version)
+| ID | Test | Expected result |
+|---|---|---|
+| P1 | Turn JavaScript off (dev tools → Settings → Disable JavaScript) and reload | Page still looks correct with plain borders (the `pencil` class is only added by `js/main.js`) |
+| P2 | View in Safari, Firefox and Chrome | Pencil edges render in all three; lines and handwriting are not blurry or clipped |
+| P3 | Look at text near the edges of its box (button, "Contact", card names) | No letters cut off by the filter area |
+| P4 | Scroll the home page on a phone | Scrolling stays smooth (SVG filters can be slow on old phones; if it stutters, reduce the number of filtered elements) |
+| P5 | Check that images and videos have no pencil effect | Thumbnails and the player are crisp |
+
+### 7.5 Test log
+Copy this table into a note each time you test before publishing.
+
+| Date | Browser / device | Tests run | Failures and notes |
+|---|---|---|---|
+| | | | |
