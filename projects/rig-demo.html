@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- RIG DEMO PROJECT PAGE: made from _template.html. Fill in the [PLACEHOLDERS]; delete optional sections you don't need. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Girlie — Sapir Grinberg</title>
+  <meta name="description" content="Girlie can move as much as her shyness allows her.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Just+Me+Again+Down+Here&family=Outfit:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css?v=14">
+  <script src="../js/main.js?v=11" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="../index.html">Sapir Grinberg</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="mailto:[EMAIL]">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="container">
+
+      <!-- REQUIRED: title + one-liner -->
+      <h1>Girlie</h1>
+      <p class="muted">Girlie can move as much as her shyness allows her.</p>
+
+      <!-- REQUIRED: final result (Vimeo/YouTube embed with click-to-load) -->
+      <section aria-labelledby="result-heading">
+        <h2 id="result-heading">Final result</h2>
+        <div class="video-embed">
+          <button class="video-play" type="button"
+                  data-embed="https://player.vimeo.com/video/1253056350" data-title="Girlie final result"
+                  aria-label="Play final result">
+            <img src="../assets/images/girlie-final.jpg" width="1280" height="720"
+                 alt="Girlie, a 3D character in a purple top and blue trousers, standing at a city bus stop at dusk with her hand at her head">
+            <span class="video-play-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- Short looping clip instead? Use this and delete the block above:
+        <div class="video-embed">
+          <video src="../assets/video/[LOOP-NAME].mp4" poster="../assets/images/[POSTER].webp"
+                 autoplay muted loop playsinline width="1280" height="720"></video>
+        </div> -->
+      </section>
+
+      <!-- REQUIRED: process (breakdown video, rig demo, loop, or images) -->
+      <section aria-labelledby="process-heading">
+        <h2 id="process-heading">Rig</h2>
+        <p>Girlie can move as much as her shyness allows her, being a little hunched, a little disproportioned, but a healthy human being overall. She&#39;s cute and sad and still unaware of her capabilities.</p>
+        <div class="video-embed">
+          <button class="video-play" type="button"
+                  data-embed="https://player.vimeo.com/video/1253053800" data-title="Girlie rig demo"
+                  aria-label="Play rig demo video">
+            <img src="../assets/images/girlie-rig-demo.jpg" width="1280" height="720"
+                 loading="lazy" alt="Girlie rig demo: the character in a T-pose against black">
+            <span class="video-play-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- OPTIONAL: stills gallery (delete if unused; copy a <figure> per image) -->
+      <section aria-labelledby="stills-heading">
+        <h2 id="stills-heading">Character design</h2>
+        <div class="stills">
+          <figure>
+            <img src="../assets/images/girlie-turnaround.jpg" width="1600" height="1500"
+                 loading="lazy" alt="Girlie character turnaround drawing: front, side and back views of a tall, thin girl with a large bob of hair, short sleeves, long trousers and high-top sneakers, on a blue construction grid">
+            <figcaption>Character turnaround: front, side and back</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- OPTIONAL: details (delete if unused) -->
+      <section aria-labelledby="details-heading">
+        <h2 id="details-heading">Details</h2>
+        <dl class="details-list">
+          <div><dt>Software</dt><dd>Autodesk Maya</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+        </dl>
+      </section>
+
+      <!-- REQUIRED: next project (or link back to home) -->
+      <nav class="next-project" aria-label="Next project">
+        <a href="../index.html#work">← Back to all work</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="js-year">2026</span> Sapir Grinberg · <a href="mailto:[EMAIL]">[EMAIL]</a></p>
+      <ul>
+        <li><a href="[LINKEDIN]">LinkedIn</a></li>
+        <li><a href="[INSTAGRAM]">Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
