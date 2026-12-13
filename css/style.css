@@ -243,14 +243,6 @@ a:focus-visible, button:focus-visible {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 10'%3E%3Cpath d='M2 6 C14 1 22 9 34 5 S56 2 66 6 S80 8 86 3' fill='none' stroke='%23D9D4CB' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / contain;
 }
 
-/* Small doodle star in the margin of the Work section */
-.pencil .projects > .container { position: relative; }
-.pencil .projects > .container::after {
-  content: ""; position: absolute; top: .5rem; right: 1.5rem; width: 2.6rem; height: 2.6rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 L24 15 L37 16 L27 24 L30 37 L20 30 L9 37 L13 24 L3 16 L16 15 Z' fill='none' stroke='%23D9D4CB' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
-  filter: url(#pencil); pointer-events: none; opacity: .85;
-}
-
 /* Play button: the dark circle stays smooth; only the ring and triangle are pencil-drawn */
 .pencil .video-play-icon { border: 0; }
 .pencil .video-play-icon::before {
