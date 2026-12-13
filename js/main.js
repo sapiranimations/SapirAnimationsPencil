@@ -66,6 +66,23 @@ document.querySelectorAll('.video-play').forEach(function (button) {
    filter: url(#pencil), but only once this class is on <html>, so the page
    still looks right if the script doesn't run. */
 (function () {
+  /* Extra filters made by a small helper:
+     pencil-thin-small / pencil-thin-big: shave the larger handwriting so the strokes stay thin
+     */
+  function makeFilter(id, erode, scale, freq, region) {
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
+      '<filter id="' + id + '" ' + region + ' color-interpolation-filters="sRGB">' +
+      (erode ? '<feMorphology in="SourceGraphic" operator="erode" radius="' + erode + '" result="thin"/>' : '<feOffset in="SourceGraphic" dx="0" dy="0" result="thin"/>') +
+      '<feTurbulence type="fractalNoise" baseFrequency="' + freq + '" numOctaves="2" seed="5" result="wobble"/>' +
+      '<feDisplacementMap in="thin" in2="wobble" scale="' + scale + '" xChannelSelector="R" yChannelSelector="G" result="shaky"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="grain"/>' +
+      '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.8 0 0 0 0.68" result="grainAlpha"/>' +
+      '<feComposite in="shaky" in2="grainAlpha" operator="in"/>' +
+      '</filter></svg>';
+  }
+  var extra =
+    makeFilter('pencil-thin-small', 0.5, 2, 0.035, 'x="-5%" y="-10%" width="110%" height="120%"') +
+    makeFilter('pencil-thin-big', 1.2, 2.2, 0.035, 'x="-5%" y="-10%" width="110%" height="120%"');
   var svg =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
     '<filter id="pencil" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">' +
@@ -86,8 +103,9 @@ document.querySelectorAll('.video-play').forEach(function (button) {
       '<feComposite in="holes" in2="bigSpotsAlpha" operator="in"/>' +
     '</filter></svg>';
   var holder = document.createElement('div');
-  holder.innerHTML = svg;
-  document.body.insertBefore(holder.firstChild, document.body.firstChild);
+  holder.innerHTML = svg + extra;
+  while (holder.lastChild) { document.body.insertBefore(holder.lastChild, document.body.firstChild); }
+
   document.documentElement.classList.add('pencil');
 })();
 

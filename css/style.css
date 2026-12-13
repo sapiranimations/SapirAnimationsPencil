@@ -7,15 +7,15 @@
 
 /* ---------- 1. VARIABLES (change colors and fonts here) ---------- */
 :root {
-  --color-bg:      #0D0B11;  /* page background */
+  --color-bg:      #000000;  /* page background */
   --color-surface: rgba(255, 255, 255, 0.07);  /* cards: neutral grey, slightly see-through */
-  --color-text:    #EDEDED;  /* main text */
-  --color-muted:   #A6A6A6;  /* secondary text */
-  --color-accent:  #D2306B;  /* buttons, focus outlines, play ring (clickable things only) */
-  --color-accent-text: #D94F81; /* lighter pink for small text links (passes 4.5:1 contrast) */
-  --color-border:  #2C2A30;  /* dividers */
+  --color-text:    #D9D4CB;  /* the one off-white used for all text and pencil lines */  /* main text */
+  --color-muted:   #D9D4CB;  /* secondary text */
+  --color-accent:  #D9D4CB;  /* focus outlines, play ring (now the same off-white) */
+  --color-accent-text: #D9D4CB; /* links and button (same off-white as the text) */
+  --color-border:  #D9D4CB;  /* pencil dividers */
 
-  --font-heading: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Just Me Again Down Here", "Segoe Script", cursive;
   --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-script:  "Just Me Again Down Here", "Segoe Script", cursive;  /* home page name + title */
 
@@ -24,8 +24,12 @@
 
   /* Pencil look: every drawn line (frames, underlines, dividers) uses this width,
      matched to the stroke of the thin handwritten font (about 2px at the header size) */
-  --line: 2px;
-  --color-pencil: #A6A6A6;  /* graphite grey used for card frames */
+  --line: 1px;
+  --color-pencil: #D9D4CB;  /* white-ish pencil used for frames and doodles */
+  --radius-sketch: 26px 6px 34px 8px / 8px 34px 6px 26px;  /* uneven, hand-drawn corners */
+  --radius-sketch-small: 12px 4px 10px 5px / 5px 10px 4px 12px;
+  /* paper grain: a faint speckle laid over the dark page */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .10 0 0 0 -.01'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---------- 2. BASE ---------- */
@@ -33,10 +37,10 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: var(--paper-grain), var(--color-bg);  /* dark sketch paper */
   color: var(--color-text);
   font-family: var(--font-body);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.6;
 }
 
@@ -44,13 +48,13 @@ img, video { max-width: 100%; height: auto; display: block; }
 
 h1, h2, h3 {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.15;
   margin: 0 0 .5em;
 }
-h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
-h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
-h3 { font-size: 1.3rem; font-weight: 500; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); }
+h3 { font-size: 36px; font-weight: 400; }  /* same size as the header name */
 
 p { margin: 0 0 1em; }
 
@@ -81,7 +85,7 @@ a:focus-visible, button:focus-visible {
 /* "Skip to content" link (appears when you press Tab) */
 .skip-link {
   position: absolute; left: -999px; top: 0;
-  background: var(--color-accent); color: #FFFFFF;
+  background: var(--color-accent); color: #000000;
   padding: .5rem 1rem; z-index: 100;
 }
 .skip-link:focus { left: 0; }
@@ -98,7 +102,7 @@ a:focus-visible, button:focus-visible {
   color: var(--color-text); text-decoration: none;
 }
 .site-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-.site-nav a { color: var(--color-text); text-decoration: none; padding: .25rem 0; }
+.site-nav a { color: var(--color-text); text-decoration: none; padding: .25rem 0; font-family: var(--font-heading); font-size: 36px; line-height: 1.1; }
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   color: var(--color-accent-text);
@@ -116,7 +120,7 @@ a:focus-visible, button:focus-visible {
   font-weight: 400;
   font-size: clamp(2.75rem, 13vw, 70px);
   line-height: 1.05;
-  color: #FFFFFF;
+  color: var(--color-text);
   text-shadow: 0 2px 12px rgba(0, 0, 0, .6);  /* keeps the text readable over the video */
 }
 .hero-title span { display: block; }
@@ -125,9 +129,10 @@ a:focus-visible, button:focus-visible {
   display: inline-block; padding: .7rem 1.4rem;
   background: transparent; color: var(--color-accent-text);  /* outline button: pink line + pink text */
   border: var(--line) solid var(--color-accent-text);
-  font-weight: 500; text-decoration: none; border-radius: 6px;
+  font-family: var(--font-heading); font-size: 36px; line-height: 1.1; font-weight: 400;
+  text-decoration: none; border-radius: var(--radius-sketch-small);
 }
-.button:hover { background: rgba(217, 79, 129, .12); }
+.button:hover { background: rgba(217, 212, 203, .10); }
 
 /* ---------- 5. VIDEO EMBED (click-to-load) ---------- */
 .video-embed {
@@ -144,7 +149,7 @@ a:focus-visible, button:focus-visible {
 .video-play-icon {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   width: 4.5rem; height: 4.5rem; border-radius: 50%;
-  background: rgba(11, 13, 16, .75); border: 2px solid var(--color-accent);
+  background: rgba(0, 0, 0, .75); border: var(--line) solid var(--color-accent);
   transition: transform .2s;
 }
 .video-play-icon::after {            /* the play triangle */
@@ -161,7 +166,7 @@ a:focus-visible, button:focus-visible {
 .project-card {
   display: grid; gap: 1.25rem; align-items: center;
   background: var(--color-surface); border: 1px solid var(--color-border);
-  border-radius: 10px; padding: 1rem; margin-bottom: var(--gap);
+  border-radius: var(--radius-sketch); padding: 1rem; margin-bottom: var(--gap);
   transition: transform .2s;
 }
 .project-card:hover { transform: translateY(-4px); }
@@ -172,7 +177,7 @@ a:focus-visible, button:focus-visible {
 .project-page { padding: 2.5rem 0 3rem; }
 .project-page section { margin-top: 2.5rem; }
 .details-list { display: grid; gap: .75rem; margin: 0; }
-.details-list dt { color: var(--color-muted); font-size: .9rem; }
+.details-list dt { color: var(--color-muted); font-size: 1.35rem; font-family: var(--font-heading); }
 .details-list dd { margin: 0; }
 .stills { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .stills figure:only-child { max-width: 800px; }  /* a single image doesn't stretch full width */
@@ -184,7 +189,7 @@ a:focus-visible, button:focus-visible {
 .about { padding: 3rem 0; }
 .email-link {
   display: inline-block; font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 6vw, 2.5rem); font-weight: 700;
+  font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 400;
   word-break: break-word; margin: 1rem 0 2rem;
 }
 .profile-links { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin: 0; }
@@ -221,14 +226,29 @@ a:focus-visible, button:focus-visible {
   .details-list { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* ---------- 11. PENCIL LOOK ----------
-   Everything here only applies once js/main.js adds the "pencil" class to <html>
-   (it also inserts the SVG filter these rules use). Body paragraphs stay crisp. */
+/* ---------- 11. PENCIL / SKETCHBOOK LOOK ----------
+   Everything here only applies once js/main.js adds the "pencil" class to <html>.
+   All handwriting is the one font (Just Me Again Down Here); paragraphs (Inter) stay crisp.
+   Big handwriting is shaved thinner by the SVG filters so strokes match; small
+   handwriting gets just the pencil edge. */
 
-/* Only the handwritten font (Just Me Again Down Here) gets the pencil edge.
-   Other text, images and videos stay crisp. */
-.pencil .site-name, .pencil .hero-title {
-  filter: url(#pencil);
+.pencil .details-list dt { filter: url(#pencil); }
+/* Everything at the header-name size shares the same thinned pencil look */
+.pencil h2, .pencil h3, .pencil .site-name, .pencil .site-nav a, .pencil .button span { filter: url(#pencil-thin-small); }
+.pencil h1, .pencil .hero-title, .pencil .email-link { filter: url(#pencil-thin-big); }
+
+/* Scribbled underline under section headings (a doodle, hidden from screen readers) */
+.pencil h2::after {
+  content: ""; display: block; width: 5.5rem; height: .6rem; margin-top: .25rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 10'%3E%3Cpath d='M2 6 C14 1 22 9 34 5 S56 2 66 6 S80 8 86 3' fill='none' stroke='%23D9D4CB' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / contain;
+}
+
+/* Small doodle star in the margin of the Work section */
+.pencil .projects > .container { position: relative; }
+.pencil .projects > .container::after {
+  content: ""; position: absolute; top: .5rem; right: 1.5rem; width: 2.6rem; height: 2.6rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 L24 15 L37 16 L27 24 L30 37 L20 30 L9 37 L13 24 L3 16 L16 15 Z' fill='none' stroke='%23D9D4CB' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  filter: url(#pencil); pointer-events: none; opacity: .85;
 }
 
 /* Play button: the dark circle stays smooth; only the ring and triangle are pencil-drawn */
@@ -240,20 +260,21 @@ a:focus-visible, button:focus-visible {
 }
 .pencil .video-play-icon::after { filter: url(#pencil); }
 
-/* "Get in touch" outline: drawn as a separate pencil line so the text stays crisp */
+/* "Get in touch" outline: drawn as its own pencil line so the thinned text doesn't erase it */
 .pencil .button { position: relative; border: 0; }
+.pencil .button span { display: inline-block; }
 .pencil .button::before {
   content: ""; position: absolute; inset: 0;
-  border: var(--line) solid var(--color-accent-text); border-radius: 6px;
+  border: var(--line) solid var(--color-accent-text); border-radius: var(--radius-sketch-small);
   pointer-events: none; filter: url(#pencil);
 }
 
-/* Project card frame: a pencil-drawn outline sits just inside the card edge */
+/* Project card frame: a hand-drawn rectangle with uneven corners */
 .pencil .project-card { position: relative; border: 0; }
 .pencil .project-card::before {
   content: ""; position: absolute; inset: 0;
   border: var(--line) solid var(--color-pencil);
-  border-radius: 8px; pointer-events: none;
+  border-radius: var(--radius-sketch); pointer-events: none;
   filter: url(#pencil);
 }
 
